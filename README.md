@@ -26,17 +26,31 @@ This plugin sets up a clean workflow: one command starts your dev server with re
 
 ## Installation
 
-Install via Claude Code plugin system:
+### Step 1: Add the marketplace
 
 ```bash
-claude plugin install https://github.com/Aventerica89/1p-local-auth
+claude plugin marketplace add Aventerica89/jb-claude-plugins
 ```
 
-Or manually clone and copy to your `~/.claude/plugins/` directory:
+### Step 2: Install the plugin
 
 ```bash
-git clone https://github.com/Aventerica89/1p-local-auth
+claude plugin install 1p-local-auth@jb-claude-plugins
 ```
+
+### Step 3: Restart Claude Code
+
+Restart your Claude Code session for the new skills to appear.
+
+### Troubleshooting: SSH errors during install
+
+If `claude plugin install` fails with `Permission denied (publickey)`, set a git URL rewrite to use HTTPS:
+
+```bash
+git config --global url."https://github.com/".insteadOf git@github.com:
+```
+
+Then retry the install command.
 
 ---
 
